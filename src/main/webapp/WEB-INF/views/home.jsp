@@ -5,8 +5,21 @@
 <head>
 <meta charset="UTF-8">
 <title>Insert title here</title>
+<link href="/css/common.css" rel="stylesheet"/>
+
+<style>
+	td{
+		padding:5px;
+	}
+</style>
 </head>
 <body>
-
+   <main>
+	<h2>Home</h2>
+	<a href="/test">test</a><br>
+	
+	<a href="/Menus/List">메뉴 목록</a><br>
+	<a href="/Menus/WriteForm">메뉴 추가</a><br>
+   </main>
 </body>
 </html>
