@@ -72,4 +72,19 @@ public class MenuController {
 		mv.setViewName("redirect:/Menus/List");
 		return mv;
 	}
+	@RequestMapping("/Menus/WriteForm2")
+	public ModelAndView writeForm2() {
+		ModelAndView mv = new ModelAndView();
+		mv.setViewName("menus/write2");
+		return mv;
+	}
+	@RequestMapping("/Menus/Write2")
+	public ModelAndView write2(String menu_name) {
+		MenuDto menuDto = new MenuDto(null, menu_name, 0);
+		menuMapper.insertMenu2( menuDto );
+		
+		ModelAndView mv =new ModelAndView();
+		mv.setViewName("redirect:/Menus/List");
+		return mv;
+	}
 }

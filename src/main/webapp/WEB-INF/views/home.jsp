@@ -20,6 +20,7 @@
 	
 	<a href="/Menus/List">메뉴 목록</a><br>
 	<a href="/Menus/WriteForm">메뉴 추가</a><br>
+	<a href="/Menus/WriteForm2">메뉴 추가2</a><br>
    </main>
 </body>
 </html>
