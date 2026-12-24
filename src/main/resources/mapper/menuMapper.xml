@@ -26,4 +26,23 @@
     	MENUS
     	ORDER BY MENU_SEQ ASC
   </select>	
+  <delete id = "deleteMenu">
+  		DELETE FROM MENUS
+		WHERE MENU_ID = #{ menu_id }
+  </delete>
+  <select id="getMenu">
+  	SELECT
+    	MENU_ID,
+ 	   MENU_NAME,
+ 	   MENU_SEQ
+		FROM
+   		 MENUS
+			WHERE MENU_ID= #{ menu_id }
+  </select>
+  <update id="updateMenu">
+  		UPDATE   MENUS
+  			SET  MENU_NAME = #{ menu_name}
+  			    ,MENU_SEQ = #{ menu_seq}
+  		WHERE    MENU_ID = #{ menu_id}
+  </update>
 </mapper>

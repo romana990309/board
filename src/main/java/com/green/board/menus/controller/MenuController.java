@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.ModelAndView;
 
 import com.green.board.menus.dto.MenuDto;
 import com.green.board.menus.mapper.MenuMapper;
@@ -44,4 +45,31 @@ public class MenuController {
 //		System.out.println(menu_seq);
 //		return "menus/list";
 //	}
+	@RequestMapping("/Menus/Delete")
+	public String delete(String menu_id) {
+		
+		MenuDto menuDto =new MenuDto(menu_id,null,0);
+		
+		menuMapper.deleteMenu(menuDto);
+		return "redirect:/Menus/List";
+	}
+	@RequestMapping("/Menus/UpdateForm")
+	public ModelAndView updateform(String menu_id) {
+		MenuDto menuDto =new MenuDto(menu_id,null,0);//넘겨줄 값
+		MenuDto menu= menuMapper.getMenu(menuDto);// menu : 조회된 메뉴
+		
+		ModelAndView mv = new ModelAndView();
+		mv.addObject("menu",menu);
+		mv.setViewName("menus/update");
+		
+		return mv;
+	}
+	@RequestMapping("/Menus/Update")
+	public ModelAndView update(MenuDto menuDto) {
+		menuMapper.updateMenu(menuDto);
+		
+		ModelAndView mv =new ModelAndView();
+		mv.setViewName("redirect:/Menus/List");
+		return mv;
+	}
 }
